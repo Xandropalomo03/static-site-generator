@@ -1,7 +1,7 @@
 ---
-title: Mijn eerste blogpost
-author: Xandro 
-date: 2025-11-03
+title: "Mijn eerste blogpost"
+author: "Xandro"
+date: "2025-11-03"
 tags: [python, static site, project]
 ---
 
