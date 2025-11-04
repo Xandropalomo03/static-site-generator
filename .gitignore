@@ -1,6 +1,5 @@
 # Virtuele omgeving
 venv/
 
-#markdowns niet meetellen in de mappen pages en posts
-content/pages/*.md
-content/posts/*.md
+# output sites
+site/
