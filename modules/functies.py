@@ -34,4 +34,4 @@ def html_generator(folder_path):
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(rendered_html)
 
-            print(f"✔ HTML gegenereerd: {output_filename}")
+            print(f"HTML gegenereerd: {output_filename}")
