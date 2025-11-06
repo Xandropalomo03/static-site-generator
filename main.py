@@ -1,11 +1,21 @@
-from modules.functies import html_generator 
+# Importeer de HTML-generatorfunctie uit je modules
+from modules.functies import html_generator
 
-# Define the paths to the content folders
+# Definieer de paden naar de mappen met inhoud
 pages = "content/pages"
 posts = "content/posts"
-# Generate HTML for pages and posts
-pages_html = html_generator(pages)
-posts_html = html_generator(posts)
 
+def main():
+    # Genereer HTML voor alle pagina's
+    print("Pagina's worden gegenereerd...")
+    html_generator(pages)
+
+    # Genereer HTML voor alle blogposts
+    print("Blogposts worden gegenereerd...")
+    html_generator(posts)
+
+    print("Alle HTML-bestanden zijn succesvol gegenereerd en opgeslagen in de map '_site/'")
+
+# Startpunt van het script
 if __name__ == "__main__":
-    pass
+    main()

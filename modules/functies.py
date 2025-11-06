@@ -22,6 +22,7 @@ def html_generator(folder_path):
 
     # Doorloop alle bestanden in de opgegeven map
     for filename in os.listdir(folder_path):
+
         # Verwerk alleen bestanden die eindigen op '.md' (Markdown-bestanden)
         if filename.endswith(".md"):
             # Bouw het volledige pad naar het Markdown-bestand
