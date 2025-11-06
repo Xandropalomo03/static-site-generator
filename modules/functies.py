@@ -20,37 +20,45 @@ def html_generator(folder_path):
     # Maak de map '_site' aan als die nog niet bestaat
     os.makedirs(output_folder, exist_ok=True)
 
-    # Doorloop alle bestanden in de opgegeven map
+    # Verzamel alle relevante info in één keer
+    bestanden = []
     for filename in os.listdir(folder_path):
-
-        # Verwerk alleen bestanden die eindigen op '.md' (Markdown-bestanden)
         if filename.endswith(".md"):
-            # Bouw het volledige pad naar het Markdown-bestand
             file_path = os.path.join(folder_path, filename)
-
-            # Laad het bestand en haal de frontmatter en inhoud eruit
             post = frontmatter.load(file_path)
-
-            # Zet de Markdown-inhoud om naar HTML
             html_content = markdown.markdown(post.content)
-
-            # Vul de HTML-template met gegevens uit de frontmatter en de HTML-inhoud
-            rendered_html = template.render(
-                title=post.get("title", "Geen titel"),      # Titel van de pagina
-                author=post.get("author", "Onbekend"),       # Auteur van de pagina
-                date=post.get("date", "Onbekend"),           # Datum van publicatie
-                content=html_content                         # De HTML-versie van de inhoud
-            )
-
-            # Bepaal de naam van het outputbestand door '.md' te vervangen door '.html'
             output_filename = filename.replace(".md", ".html")
-
-            # Bouw het volledige pad naar het outputbestand
             output_path = os.path.join(output_folder, output_filename)
 
-            # Schrijf het gegenereerde HTML-bestand naar de outputmap
-            with open(output_path, "w", encoding="utf-8") as f:
-                f.write(rendered_html)
+            bestanden.append({
+                "filename": filename,
+                "file_path": file_path,
+                "post": post,
+                "html_content": html_content,
+                "output_filename": output_filename,
+                "output_path": output_path
+            })
 
-            # Print een bevestiging in de terminal
-            print(f"HTML gegenereerd: {output_filename}")
+    # Bouw navigatie op basis van alle bestanden
+    navigatie = [
+        {
+            "name": item["filename"].replace(".md", ""),
+            "url": item["output_filename"]
+        }
+        for item in bestanden
+    ]
+
+    # Genereer HTML-bestanden
+    for item in bestanden:
+        rendered_html = template.render(
+            title=item["post"].get("title", "Geen titel"),
+            author=item["post"].get("author", "Onbekend"),
+            date=item["post"].get("date", "Onbekend"),
+            content=item["html_content"],
+            navigation=navigatie
+        )
+
+        with open(item["output_path"], "w", encoding="utf-8") as f:
+            f.write(rendered_html)
+
+        print(f"HTML gegenereerd: {item['output_filename']}")

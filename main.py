@@ -1,5 +1,6 @@
 # Importeer de HTML-generatorfunctie uit je modules
 from modules.functies import html_generator
+import os
 
 # Definieer de paden naar de mappen met inhoud
 pages = "content/pages"

@@ -5,10 +5,22 @@
     <title>{{ title }}</title>
 </head>
 <body>
+    <!-- Navigatiebalk -->
+    <nav>
+        <ul>
+            {% for item in navigation %}
+            <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+            {% endfor %}''
+        </ul>
+    </nav>
+
+    <!-- Header met titel en metadata -->
     <header>
         <h1>{{ title }}</h1>
         <p><strong>Auteur:</strong> {{ author }} | <strong>Datum:</strong> {{ date }}</p>
     </header>
+
+    <!-- Hoofdinhoud -->
     <main>
         {{ content | safe }}
     </main>
