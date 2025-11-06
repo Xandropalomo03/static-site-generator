@@ -1,10 +1,6 @@
 import os
 import markdown
 import frontmatter
-
-import os
-import markdown
-import frontmatter
 from jinja2 import Environment, FileSystemLoader
 
 def html_generator(folder_path):
