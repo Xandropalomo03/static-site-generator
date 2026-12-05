@@ -1,5 +1,10 @@
 # Virtuele omgeving
 venv/
+.venv/
 
-# output sites
+# Python-bytecode
+__pycache__/
+*.pyc
+
+# Uitvoer van de generator
 _site/
