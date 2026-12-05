@@ -27,7 +27,7 @@ def html_generator(folder_path):
             file_path = os.path.join(folder_path, filename)
             post = frontmatter.load(file_path)
             html_content = markdown.markdown(post.content)
-            output_filename = filename.replace(".md", ".html")
+            output_filename = os.path.splitext(filename)[0] + ".html"
             output_path = os.path.join(output_folder, output_filename)
 
             bestanden.append({
@@ -42,7 +42,7 @@ def html_generator(folder_path):
     # Bouw navigatie op basis van alle bestanden
     navigatie = [
         {
-            "name": item["filename"].replace(".md", ""),
+            "name": os.path.splitext(item["filename"])[0],
             "url": item["output_filename"]
         }
         for item in bestanden
